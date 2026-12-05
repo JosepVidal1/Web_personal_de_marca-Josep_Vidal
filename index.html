@@ -8,6 +8,7 @@
     <script src="script.js" defer></script>
     <script src="contacto.js" defer></script>
     <script src="tiempo.js" defer></script>
+    <script src="reel.js" defer></script>
   </head>
 
   <body>
@@ -27,6 +28,7 @@
       <nav>
         <ul>
           <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#presentacion">En 30 segundos</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
           <li><a href="#hecho">Lo que he hecho</a></li>
           <li><a href="#github">GitHub</a></li>
@@ -40,6 +42,76 @@
 
     <!-- Contenido principal de la página -->
     <main>
+      <!-- Presentación en vídeo: reel grabado por mí en Nueva York -->
+      <section id="presentacion">
+        <div class="presentacion-texto">
+          <h2>En 30 segundos</h2>
+
+          <p>
+            Soy Josep, estudiante de DAM de Albaida. Me gusta la tecnología, la
+            inteligencia artificial y automatizar tareas para que las personas
+            ganen tiempo.
+          </p>
+
+          <p>
+            Aprendo construyendo proyectos reales y estoy abierto a colaborar en
+            proyectos freelance de IA y automatización.
+          </p>
+
+          <ul class="presentacion-etiquetas" aria-label="Lo que hago">
+            <li>Programación</li>
+            <li>Inteligencia artificial</li>
+            <li>Automatización</li>
+          </ul>
+
+          <div class="presentacion-acciones">
+            <a class="boton-contacto" href="#contacto">Hablemos</a>
+            <a class="boton-contacto boton-secundario" href="#github"
+              >Ver mis proyectos</a
+            >
+          </div>
+        </div>
+
+        <figure class="reel">
+          <!-- Sin autoplay en el HTML: reel.js lo reproduce solo si se ve y si la persona no ha pedido reducir el movimiento -->
+          <video
+            id="reel-video"
+            class="reel-video"
+            src="Videos/reel-josep-vidal.mp4"
+            poster="Videos/reel-poster.jpg"
+            width="720"
+            height="1280"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-describedby="reel-descripcion"
+          ></video>
+
+          <button
+            id="reel-control"
+            class="reel-control"
+            type="button"
+            aria-controls="reel-video"
+          >
+            ▶ Reproducir
+          </button>
+
+          <figcaption>
+            Vídeo grabado por mí en Nueva York, mayo de 2025.
+          </figcaption>
+
+          <!-- Lo que dice el vídeo, para lectores de pantalla -->
+          <p id="reel-descripcion" class="solo-lectores">
+            Vídeo sin sonido. Imágenes de Josep en Nueva York con los textos:
+            Josep Vidal Durà, tecnología, IA y automatización. Estudiante de DAM
+            de Albaida. Aprendo construyendo. Construyo herramientas que ahorran
+            tiempo. Curiosidad y constancia. Abierto a proyectos freelance de IA
+            y automatización. Hablemos.
+          </p>
+        </figure>
+      </section>
+
       <!-- Sección sobre mí -->
       <section id="sobre-mi">
         <h2>Sobre mí</h2>
