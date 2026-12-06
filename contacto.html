@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto - Josep Vidal Durà</title>
+
+    <!-- Descripción para Google y color de la barra del navegador en móvil -->
+    <meta
+      name="description"
+      content="Escribe a Josep Vidal Durà para proyectos, prácticas o ideas de automatización con IA."
+    />
+    <meta name="author" content="Josep Vidal Durà" />
+    <meta name="theme-color" content="#142638" />
+    <link rel="canonical" href="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/contacto.html" />
+
+    <!-- Icono de la pestaña (favicon) y de la pantalla de inicio en iPhone -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Open Graph: la tarjeta que se ve al compartir el enlace (WhatsApp, LinkedIn...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Contacto - Josep Vidal Durà" />
+    <meta
+      property="og:description"
+      content="Estudiante de DAM en Albaida. Tecnología, IA y automatización."
+    />
+    <meta
+      property="og:url"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/contacto.html"
+    />
+    <meta
+      property="og:image"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tarjeta de Josep Vidal Durà con su foto"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fuente Inter guardada en la propia web (sin depender de Google Fonts) -->
+    <link
+      rel="preload"
+      href="Fuentes/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <script src="contacto.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Cabecera: igual en las 4 páginas -->
+    <header>
+      <h1>Josep Vidal Durà</h1>
+
+      <p>
+        Estudiante de 1º DAM interesado en la tecnología, la programación y la
+        creación de proyectos.
+      </p>
+
+      <!-- Botón para cambiar entre modo claro y oscuro -->
+      <button id="boton-tema" type="button">🌙 Modo oscuro</button>
+
+      <!-- Menú: aria-current marca la página en la que estás -->
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="directo.html">En directo</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main>
+      <!-- Sección de contacto: formulario que envía de verdad con Formspree -->
+      <section id="contacto">
+        <h2>Contacto</h2>
+
+        <p>
+          ¿Tienes un proyecto, una práctica o una idea de automatización?
+          Escríbeme y te responderé lo antes posible.
+        </p>
+
+        <!-- Formspree recibe el mensaje y me lo reenvía a mi correo -->
+        <form
+          id="form-contacto"
+          class="form-contacto"
+          action="https://formspree.io/f/xqppevle"
+          method="POST"
+        >
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="email">Tu correo</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="campo campo-completo">
+            <label for="mensaje">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              minlength="10"
+              maxlength="2000"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Campo trampa contra robots de spam (las personas no lo ven) -->
+          <input
+            type="text"
+            name="_gotcha"
+            class="campo-trampa"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <!-- Asunto del correo que me llega -->
+          <input
+            type="hidden"
+            name="_subject"
+            value="Nuevo mensaje desde mi web personal"
+          />
+
+          <div class="contacto-acciones">
+            <button type="submit" class="boton-contacto">Enviar mensaje</button>
+
+            <a
+              class="boton-contacto boton-secundario"
+              href="https://github.com/JosepVidal1"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub →</a
+            >
+          </div>
+
+          <!-- Aquí contacto.js escribe si el mensaje se ha enviado o no -->
+          <p
+            id="estado-formulario"
+            class="estado-formulario"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+      <p>
+        Contacto: <a href="contacto.html">formulario de contacto</a> ·
+        <a
+          href="https://github.com/JosepVidal1"
+          target="_blank"
+          rel="noopener noreferrer"
+          >github.com/JosepVidal1</a
+        >
+      </p>
+      <p>&copy; <span id="año"></span> Josep Vidal Durà</p>
+    </footer>
+
+  </body>
+</html>
