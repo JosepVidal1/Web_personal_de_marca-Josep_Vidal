@@ -121,10 +121,53 @@ Prepárame un formulario con Formspree que envíe de verdad, con validación, me
 - [x] Formulario: mensaje de prueba enviado desde Live Server. Sale "¡Gracias!" y el
       correo me llega con nombre, email y mensaje.
 
+### Hechas el 06/12/2026 (tras la corrección)
+- [x] GitHub Pages: la web carga y la consola está limpia ("No errors", Cmd+Shift+R).
+- [x] Formulario desde GitHub Pages: sin rellenar el nombre sale "Completa este campo"
+      (la validación funciona). Rellenado y enviado: sale "¡Gracias! Tu mensaje se ha
+      enviado" y el correo de Formspree me llega a las 12:33, enviado desde
+      josepvidal1.github.io.
+- [x] Diseño revisado en modo claro, modo oscuro y móvil.
+- [x] Más de 10 commits (12 sin contar los merges, antes de esta mejora).
+
 ### Pendientes
 - [ ] F12 -> Headers: ver access-control-allow-origin: *
 - [ ] F12 -> Response: localizar "public_repos" y "followers" en el JSON.
-- [ ] Revisar diseño en modo claro, modo oscuro y móvil (DevTools -> modo dispositivo).
-- [ ] Formulario: enviar un mensaje de prueba desde GitHub Pages.
-- [ ] GitHub Pages: la web carga y la consola está limpia.
-- [ ] Llegar a 10 commits como mínimo (ahora tengo 8).
+
+
+## 7. Mejoras tras la corrección (nota 7,63)
+
+Cada mejora sigue el mismo proceso: issue -> rama -> commit -> pull request con
+"Closes #N" -> merge -> git pull. Así el historial cuenta qué hice y por qué.
+
+| Issue | PR | Qué cambia |
+|-------|----|------------|
+| #3    | #4 | Meta description, Open Graph, favicon SVG propio, foto en WebP (423 KB -> 17 KB), .gitignore, README técnico |
+| #5    | #6 | Sección Proyectos: CLI tareas y dos casos de estudio anónimos, con 3 iconos SVG propios |
+| #7    | -  | Fuente Inter de verdad, contraste AA, póster WebP, srcset y Lighthouse |
+
+### 7.1 Decisiones
+- Casos de estudio: son automatizaciones de n8n de una empresa. No las diseñé yo:
+  las estudio para entenderlas. Lo digo así en la web y todo va anónimo (sin
+  empresas, nombres, correos ni claves).
+- Seguridad: los workflows exportados llevaban claves secretas escritas dentro.
+  No se suben al repositorio. Aprendido: en n8n las claves van en Credentials.
+- Fuente Inter: el CSS la pedía pero no se cargaba. La guardo en Fuentes/ (48 KB,
+  licencia OFL) en vez de enlazar Google Fonts: no depende de terceros y es más rápida.
+- Contraste: el gris secundario (#65717d) daba 4,2:1 sobre el fondo claro. Lo cambio
+  a #55606b para pasar el mínimo WCAG AA de 4,5:1.
+
+### 7.2 Lighthouse (12.2.1, en local, perfil móvil)
+- Antes:   Rendimiento 87 · Accesibilidad 96 · Buenas prácticas 96 · SEO 100
+- Después: Rendimiento 97 · Accesibilidad 100 · Buenas prácticas 96 · SEO 100
+- Buenas prácticas no llega a 100 porque en el entorno de prueba no había acceso a
+  la API del tiempo, y eso sale como error de red. En GitHub Pages la consola está limpia.
+
+### 7.3 Órdenes clave a la IA
+Orden 6 · Plan de mejora:
+"Te pego mi corrección (7,63). Dime qué me falta para llegar a un 9 o más y
+vamos paso a paso."
+
+Orden 7 · Proyectos y privacidad:
+"Te paso mis workflows de n8n. Todo anónimo siempre. Quita todas las claves
+secretas y todo lo confidencial. No los diseñé yo: escríbelo con honestidad."

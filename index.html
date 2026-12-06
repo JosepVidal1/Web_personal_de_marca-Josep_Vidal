@@ -41,6 +41,14 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Fuente Inter guardada en la propia web (sin depender de Google Fonts) -->
+    <link
+      rel="preload"
+      href="Fuentes/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
     <script src="contacto.js" defer></script>
@@ -116,7 +124,7 @@
             id="reel-video"
             class="reel-video"
             src="Videos/reel-josep-vidal.mp4"
-            poster="Videos/reel-poster.jpg"
+            poster="Videos/reel-poster.webp"
             width="720"
             height="1280"
             muted
@@ -157,6 +165,11 @@
         <!-- Foto personal -->
         <img
           src="Fotos/FotoPerfilJosep_SobreMi.webp"
+          srcset="
+            Fotos/FotoPerfilJosep_SobreMi-340.webp 340w,
+            Fotos/FotoPerfilJosep_SobreMi.webp     430w
+          "
+          sizes="(max-width: 520px) 100px, 170px"
           alt="Foto de Josep Vidal Durà"
           class="foto-perfil"
           width="430"
