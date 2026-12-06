@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>En directo - Josep Vidal Durà</title>
+
+    <!-- Descripción para Google y color de la barra del navegador en móvil -->
+    <meta
+      name="description"
+      content="Datos en directo desde APIs públicas: mi actividad en GitHub y el tiempo que hace ahora en cualquier ciudad."
+    />
+    <meta name="author" content="Josep Vidal Durà" />
+    <meta name="theme-color" content="#142638" />
+    <link rel="canonical" href="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/directo.html" />
+
+    <!-- Icono de la pestaña (favicon) y de la pantalla de inicio en iPhone -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Open Graph: la tarjeta que se ve al compartir el enlace (WhatsApp, LinkedIn...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="En directo - Josep Vidal Durà" />
+    <meta
+      property="og:description"
+      content="Estudiante de DAM en Albaida. Tecnología, IA y automatización."
+    />
+    <meta
+      property="og:url"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/directo.html"
+    />
+    <meta
+      property="og:image"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tarjeta de Josep Vidal Durà con su foto"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fuente Inter guardada en la propia web (sin depender de Google Fonts) -->
+    <link
+      rel="preload"
+      href="Fuentes/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <script src="tiempo.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Cabecera: igual en las 4 páginas -->
+    <header>
+      <h1>Josep Vidal Durà</h1>
+
+      <p>
+        Estudiante de 1º DAM interesado en la tecnología, la programación y la
+        creación de proyectos.
+      </p>
+
+      <!-- Botón para cambiar entre modo claro y oscuro -->
+      <button id="boton-tema" type="button">🌙 Modo oscuro</button>
+
+      <!-- Menú: aria-current marca la página en la que estás -->
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="directo.html" aria-current="page">En directo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main>
+      <!-- Sección del widget de GitHub (datos vivos de una API externa) -->
+      <section id="github">
+        <h2>Mi actividad en GitHub</h2>
+        <p>
+          Estos números no los escribo yo: llegan en directo desde la API
+          pública de GitHub y crecen con cada proyecto que subo.
+        </p>
+
+        <!-- Hueco donde api.js pinta la tarjeta -->
+        <div id="widget" aria-live="polite">Cargando datos de GitHub…</div>
+      </section>
+
+      <!-- Sección del tiempo: datos vivos de Open-Meteo según la ubicación que elige el usuario -->
+      <section id="tiempo">
+        <h2>El tiempo ahora</h2>
+
+        <p>
+          Empiezo por Albaida, mi ciudad. Escribe otra ciudad o usa tu ubicación
+          para ver el tiempo que hace ahora mismo.
+        </p>
+
+        <!-- Formulario para que el usuario elija la ubicación -->
+        <form id="form-tiempo" class="form-tiempo">
+          <label for="ciudad" class="solo-lectores">Ciudad</label>
+          <input
+            id="ciudad"
+            name="ciudad"
+            type="text"
+            placeholder="Escribe una ciudad (ej.: Valencia)"
+            autocomplete="address-level2"
+            required
+          />
+          <button type="submit" class="boton-contacto">Buscar</button>
+          <button
+            type="button"
+            id="boton-ubicacion"
+            class="boton-contacto boton-secundario"
+          >
+            📍 Usar mi ubicación
+          </button>
+        </form>
+
+        <!-- Hueco donde tiempo.js pinta el resultado -->
+        <div id="widget-tiempo" aria-live="polite">Cargando el tiempo…</div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+      <p>
+        Contacto: <a href="contacto.html">formulario de contacto</a> ·
+        <a
+          href="https://github.com/JosepVidal1"
+          target="_blank"
+          rel="noopener noreferrer"
+          >github.com/JosepVidal1</a
+        >
+      </p>
+      <p>&copy; <span id="año"></span> Josep Vidal Durà</p>
+    </footer>
+
+    <!-- Widget de GitHub: va al final para que el hueco #widget ya exista -->
+    <script src="api.js"></script>
+  </body>
+</html>

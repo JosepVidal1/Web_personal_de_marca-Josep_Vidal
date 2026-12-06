@@ -6,14 +6,16 @@ Web personal hecha con **HTML, CSS y JavaScript sin frameworks** para el módulo
 
 ## Qué incluye
 
-| Sección | Qué hace | Archivo |
-|---|---|---|
-| En 30 segundos | Reel en vídeo propio (sin sonido, solo se reproduce cuando se ve) | `reel.js` |
-| Sobre mí | Presentación y foto | `index.html` |
-| GitHub | Mis repos y seguidores reales, leídos de la API de GitHub | `api.js` |
-| El tiempo | Tiempo actual de una ciudad con Open-Meteo | `tiempo.js` |
-| Contacto | Formulario que envía el mensaje a mi correo con Formspree | `contacto.js` |
-| Modo oscuro | Botón que cambia el tema y lo recuerda con `localStorage` | `script.js` |
+La web tiene **4 páginas** con el mismo menú, la misma cabecera y el mismo pie:
+
+| Página | Archivo | Qué lleva | JavaScript |
+|---|---|---|---|
+| Inicio | `index.html` | Reel de 30 segundos, sobre mí, lo que he hecho, gustos e intereses | `reel.js` |
+| Proyectos | `proyectos.html` | CLI `tareas` y dos casos de estudio anónimos | — |
+| En directo | `directo.html` | Mi actividad en GitHub (API de GitHub) y el tiempo (Open-Meteo) | `api.js`, `tiempo.js` |
+| Contacto | `contacto.html` | Formulario que envía el mensaje a mi correo con Formspree | `contacto.js` |
+
+En todas: modo oscuro que se recuerda con `localStorage` (`script.js`) y el menú marca la página actual.
 
 ## Cómo verla en local
 
@@ -29,7 +31,10 @@ No hace falta instalar nada ni configurar claves.
 ## Estructura
 
 ```
-├── index.html          Página principal
+├── index.html          Inicio
+├── proyectos.html      Proyectos
+├── directo.html        En directo (GitHub y tiempo)
+├── contacto.html       Contacto
 ├── style.css           Estilos (variables CSS, modo oscuro, responsive)
 ├── script.js           Modo oscuro y detalles de interfaz
 ├── api.js              Widget de GitHub
@@ -74,15 +79,26 @@ No hace falta instalar nada ni configurar claves.
 - El reel va **sin sonido**, con botón de pausa, y no se reproduce solo si el sistema pide reducir movimiento (`prefers-reduced-motion`).
 - Diseño **responsive** con puntos de corte en 760, 520 y 370 px.
 
+### 5. Cuatro páginas en vez de una
+
+- **Problema:** con todo en una sola página, el menú tenía 10 enlaces y la página era muy larga.
+- **Opciones:** dejar una página con anclas (`#seccion`) o separarla en varias páginas HTML.
+- **Elegí 4 páginas** agrupando el contenido por tema. El menú baja a 4 enlaces y usa `aria-current="page"` para que se vea (y los lectores de pantalla digan) en qué página estás.
+- **Ventaja extra:** cada página carga solo el JavaScript que necesita. Por ejemplo, la portada ya no pide datos a la API de GitHub.
+- **Contrapartida:** la cabecera y el pie se repiten en los 4 archivos. Sin un framework ni un servidor no se pueden compartir, así que si cambio el menú tengo que cambiarlo en las 4 páginas.
+
 ## Calidad medida con Lighthouse
 
 Medido con Lighthouse 12.2.1 sobre la web en local, perfil móvil:
 
-| Rendimiento | Accesibilidad | Buenas prácticas | SEO |
-|---|---|---|---|
-| 97 | 100 | 96 | 100 |
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|
+| Inicio | 100 | 100 | 100 | 100 |
+| Proyectos | 100 | 100 | 100 | 100 |
+| En directo | 100 | 100 | 96 | 100 |
+| Contacto | 100 | 100 | 100 | 100 |
 
-En escritorio, el rendimiento llega a 100. "Buenas prácticas" no sale a 100 porque en el entorno de prueba no había acceso a la API del tiempo, y eso aparece como error de red en la consola.
+"En directo" no saca 100 en buenas prácticas porque en el entorno de prueba no había acceso a la API del tiempo, y eso aparece como error de red en la consola. Al ser una prueba en local, en GitHub Pages los números pueden variar un poco.
 
 ## Flujo de trabajo
 

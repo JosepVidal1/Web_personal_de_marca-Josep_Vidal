@@ -885,3 +885,10 @@ body.modo-oscuro .proyecto-pasos dt { color: #7fe0bd; }
 
     .esqueleto-bloque { animation: none; }
 }
+
+/* Menú de varias páginas: resalta la página en la que estás */
+nav a[aria-current="page"] {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}

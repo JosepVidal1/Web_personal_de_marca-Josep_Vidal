@@ -145,6 +145,7 @@ Cada mejora sigue el mismo proceso: issue -> rama -> commit -> pull request con
 | #3    | #4 | Meta description, Open Graph, favicon SVG propio, foto en WebP (423 KB -> 17 KB), .gitignore, README técnico |
 | #5    | #6 | Sección Proyectos: CLI tareas y dos casos de estudio anónimos, con 3 iconos SVG propios |
 | -     | #7 | Fuente Inter de verdad, contraste AA, póster WebP, srcset y Lighthouse |
+| #8    | #9 | Web separada en 4 páginas: Inicio, Proyectos, En directo y Contacto |
 
 ### 7.1 Decisiones
 - Casos de estudio: son automatizaciones de n8n de una empresa. No las diseñé yo:
@@ -171,3 +172,37 @@ vamos paso a paso."
 Orden 7 · Proyectos y privacidad:
 "Te paso mis workflows de n8n. Todo anónimo siempre. Quita todas las claves
 secretas y todo lo confidencial. No los diseñé yo: escríbelo con honestidad."
+
+
+## 8. Cuatro páginas (rúbrica: Diseño, nivel Excelente)
+
+Antes: una sola página con 10 secciones y 10 enlaces en el menú.
+Ahora: 4 páginas con el mismo menú, cabecera y pie.
+
+| Página     | Archivo         | Secciones                                      |
+|------------|-----------------|------------------------------------------------|
+| Inicio     | index.html      | En 30 segundos, Sobre mí, Lo que he hecho, Me gusta, Intereses |
+| Proyectos  | proyectos.html  | Proyectos                                      |
+| En directo | directo.html    | GitHub, El tiempo                              |
+| Contacto   | contacto.html   | Contacto                                       |
+
+### 8.1 Decisiones
+- El menú usa aria-current="page": se resalta la página en la que estás y los
+  lectores de pantalla lo anuncian.
+- Cada página carga solo su JavaScript (api.js solo en "En directo", reel.js solo
+  en Inicio...). Los scripts ya comprobaban si su hueco existe, así que no fallan.
+- Cada página tiene su propio <title>, description y enlace canonical (SEO).
+- Los botones "Hablemos" y "Ver mis proyectos" ahora llevan a contacto.html y
+  proyectos.html. Antes "Ver mis proyectos" bajaba a GitHub por error.
+- Contrapartida: la cabecera y el pie están repetidos en los 4 archivos.
+
+### 8.2 Comprobado
+- 4 páginas en ordenador (1280 px) y móvil (390 px): sin errores de JavaScript y
+  sin scroll horizontal.
+- Lighthouse móvil en local: Inicio, Proyectos y Contacto 100/100/100/100;
+  En directo 100/100/96/100 (sin acceso a la API del tiempo en la prueba).
+
+### 8.3 Orden clave a la IA
+Orden 8 · Varias páginas:
+"¿No tenía que hacer 4 páginas para que no esté todo en una? Mándame un zip
+entero para hacerlo."

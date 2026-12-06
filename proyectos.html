@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyectos - Josep Vidal Durà</title>
+
+    <!-- Descripción para Google y color de la barra del navegador en móvil -->
+    <meta
+      name="description"
+      content="Proyectos de Josep Vidal Durà: una CLI propia en Python con tests y dos casos de estudio de automatización con n8n e IA."
+    />
+    <meta name="author" content="Josep Vidal Durà" />
+    <meta name="theme-color" content="#142638" />
+    <link rel="canonical" href="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/proyectos.html" />
+
+    <!-- Icono de la pestaña (favicon) y de la pantalla de inicio en iPhone -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Open Graph: la tarjeta que se ve al compartir el enlace (WhatsApp, LinkedIn...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Proyectos - Josep Vidal Durà" />
+    <meta
+      property="og:description"
+      content="Estudiante de DAM en Albaida. Tecnología, IA y automatización."
+    />
+    <meta
+      property="og:url"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/proyectos.html"
+    />
+    <meta
+      property="og:image"
+      content="https://josepvidal1.github.io/Web_personal_de_marca-Josep_Vidal/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tarjeta de Josep Vidal Durà con su foto"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fuente Inter guardada en la propia web (sin depender de Google Fonts) -->
+    <link
+      rel="preload"
+      href="Fuentes/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Cabecera: igual en las 4 páginas -->
+    <header>
+      <h1>Josep Vidal Durà</h1>
+
+      <p>
+        Estudiante de 1º DAM interesado en la tecnología, la programación y la
+        creación de proyectos.
+      </p>
+
+      <!-- Botón para cambiar entre modo claro y oscuro -->
+      <button id="boton-tema" type="button">🌙 Modo oscuro</button>
+
+      <!-- Menú: aria-current marca la página en la que estás -->
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+          <li><a href="directo.html">En directo</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main>
+      <!-- Sección de proyectos: problema → solución → resultado -->
+      <section id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">Proyectos</h2>
+        <p class="proyectos-intro">
+          Un proyecto propio y dos casos de estudio. En los casos de estudio
+          aprendo de automatizaciones reales de empresa: no las diseñé yo, las
+          analizo para entender cómo funcionan. Los datos de las empresas son
+          anónimos.
+        </p>
+
+        <div class="proyectos-lista">
+          <!-- Proyecto 1: CLI tareas (propio) -->
+          <article class="proyecto">
+            <div class="proyecto-cabecera">
+              <svg
+                class="proyecto-icono"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="4" y="8" width="40" height="32" rx="7" />
+                <path d="M13 20l6 5-6 5" />
+                <path d="M23 31h11" />
+              </svg>
+              <span class="proyecto-etiqueta">Proyecto propio · v1.0.0</span>
+            </div>
+            <h3>CLI <code>tareas</code></h3>
+
+            <dl class="proyecto-pasos">
+              <dt>Problema</dt>
+              <dd>
+                Ordenar carpetas como Descargas a mano es repetitivo y es fácil
+                equivocarse.
+              </dd>
+              <dt>Solución</dt>
+              <dd>
+                Una herramienta de terminal en Python. Escribo las acciones en
+                un archivo JSON (mover, renombrar o resumir PDFs con IA) y la
+                CLI las ejecuta. Con <code>--simular</code> veo los cambios
+                antes de aplicarlos, y nunca borra ni sobrescribe.
+              </dd>
+              <dt>Resultado</dt>
+              <dd>
+                Publicada en GitHub como v1.0.0, con 19 tests automáticos que se
+                ejecutan solos en cada cambio. Usé la IA como asistente y dejé
+                los prompts documentados en el repositorio.
+              </dd>
+            </dl>
+
+            <ul class="proyecto-tecnologias" aria-label="Tecnologías">
+              <li>Python</li>
+              <li>Typer</li>
+              <li>pytest</li>
+              <li>GitHub Actions</li>
+            </ul>
+
+            <a
+              class="proyecto-enlace"
+              href="https://github.com/JosepVidal1/cli-tareas"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Ver el código en GitHub<span class="solo-lectores">
+                (se abre en una pestaña nueva)</span
+              ></a
+            >
+          </article>
+
+          <!-- Proyecto 2: informes automáticos (caso de estudio) -->
+          <article class="proyecto">
+            <div class="proyecto-cabecera">
+              <svg
+                class="proyecto-icono"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M8 40V8" />
+                <path d="M8 40h32" />
+                <path d="M15 31l8-9 6 5 10-12" />
+                <circle cx="39" cy="15" r="2.5" class="relleno" />
+              </svg>
+              <span class="proyecto-etiqueta proyecto-etiqueta--estudio"
+                >Caso de estudio · en curso</span
+              >
+            </div>
+            <h3>Informes de anuncios con IA</h3>
+
+            <dl class="proyecto-pasos">
+              <dt>Problema</dt>
+              <dd>
+                Una tienda online con varias marcas necesitaba revisar cada día
+                cómo iban sus anuncios. Recoger los datos y montar el informe a
+                mano lleva tiempo.
+              </dd>
+              <dt>Solución</dt>
+              <dd>
+                Un flujo en n8n que cada mañana pide los datos a la API de
+                anuncios, los guarda en una base de datos, los compara con
+                periodos anteriores y pide a una IA que escriba el análisis.
+                Avisa si una campaña pierde dinero.
+              </dd>
+              <dt>Lo que aprendo</dt>
+              <dd>
+                Cómo se encadenan APIs, bases de datos e IA, y por qué las
+                claves van en un gestor de credenciales y nunca dentro del
+                código.
+              </dd>
+            </dl>
+
+            <ul class="proyecto-tecnologias" aria-label="Tecnologías">
+              <li>n8n</li>
+              <li>APIs REST</li>
+              <li>Supabase</li>
+              <li>IA (Claude)</li>
+            </ul>
+          </article>
+
+          <!-- Proyecto 3: asistente multiagente (caso de estudio) -->
+          <article class="proyecto">
+            <div class="proyecto-cabecera">
+              <svg
+                class="proyecto-icono"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="24" cy="12" r="6" />
+                <circle cx="10" cy="36" r="5" />
+                <circle cx="24" cy="38" r="5" />
+                <circle cx="38" cy="36" r="5" />
+                <path d="M20 17l-7 14M24 18v15M28 17l7 14" />
+              </svg>
+              <span class="proyecto-etiqueta proyecto-etiqueta--estudio"
+                >Caso de estudio · en curso</span
+              >
+            </div>
+            <h3>Asistente IA multiagente</h3>
+
+            <dl class="proyecto-pasos">
+              <dt>Problema</dt>
+              <dd>
+                La dirección de una empresa recibía cada día muchos correos,
+                reuniones y tareas repartidos en herramientas distintas.
+              </dd>
+              <dt>Solución</dt>
+              <dd>
+                Un agente principal con memoria que entiende la petición y la
+                reparte entre agentes especializados: reuniones, mensajes o
+                anuncios. Cada mañana prepara un resumen con la agenda, las
+                tareas y los correos importantes.
+              </dd>
+              <dt>Lo que aprendo</dt>
+              <dd>
+                Cómo se divide un problema grande en agentes pequeños y cómo se
+                conectan con Gmail, Google Drive y Google Calendar.
+              </dd>
+            </dl>
+
+            <ul class="proyecto-tecnologias" aria-label="Tecnologías">
+              <li>n8n</li>
+              <li>Agentes de IA</li>
+              <li>Google Workspace</li>
+              <li>PostgreSQL</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+      <p>
+        Contacto: <a href="contacto.html">formulario de contacto</a> ·
+        <a
+          href="https://github.com/JosepVidal1"
+          target="_blank"
+          rel="noopener noreferrer"
+          >github.com/JosepVidal1</a
+        >
+      </p>
+      <p>&copy; <span id="año"></span> Josep Vidal Durà</p>
+    </footer>
+
+  </body>
+</html>
