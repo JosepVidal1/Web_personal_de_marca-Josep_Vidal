@@ -144,7 +144,7 @@ Cada mejora sigue el mismo proceso: issue -> rama -> commit -> pull request con
 |-------|----|------------|
 | #3    | #4 | Meta description, Open Graph, favicon SVG propio, foto en WebP (423 KB -> 17 KB), .gitignore, README técnico |
 | #5    | #6 | Sección Proyectos: CLI tareas y dos casos de estudio anónimos, con 3 iconos SVG propios |
-| #7    | -  | Fuente Inter de verdad, contraste AA, póster WebP, srcset y Lighthouse |
+| -     | #7 | Fuente Inter de verdad, contraste AA, póster WebP, srcset y Lighthouse |
 
 ### 7.1 Decisiones
 - Casos de estudio: son automatizaciones de n8n de una empresa. No las diseñé yo:
